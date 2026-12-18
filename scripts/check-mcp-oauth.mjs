@@ -48,9 +48,11 @@ requireValue(authorizationServer.token_endpoint === `${origin}/token`, "OAuth to
 requireValue(authorizationServer.registration_endpoint === `${origin}/register`, "OAuth dynamic client registration endpoint is missing");
 requireValue(authorizationServer.code_challenge_methods_supported?.includes("S256"), "OAuth server does not advertise PKCE S256");
 
-const initializeResponse = await fetchWithRetry(mcpUrl, {
+// Keyless clients can initialize. A malformed OAuth token must challenge on both server versions.
+const initializeResponse = await fetchWithRetry(`${mcpUrl}?profile=full`, {
   method: "POST",
   headers: {
+    authorization: "Bearer invalid.oauth.fixture",
     accept: "application/json, text/event-stream",
     "content-type": "application/json",
   },
@@ -65,9 +67,9 @@ const initializeResponse = await fetchWithRetry(mcpUrl, {
     },
   }),
 });
-requireValue(initializeResponse.status === 401, `Unauthenticated MCP initialize returned ${initializeResponse.status}, expected 401`);
+requireValue(initializeResponse.status === 401, `MCP initialize with invalid OAuth credentials returned ${initializeResponse.status}, expected 401`);
 const challenge = initializeResponse.headers.get("www-authenticate") ?? "";
 requireValue(challenge.startsWith("Bearer "), "MCP 401 response is missing a Bearer challenge");
 requireValue(challenge.includes(`resource_metadata="${protectedResourceUrl}"`), "MCP Bearer challenge does not point Cursor to OAuth metadata");
 
-console.log("Live MCP check passed: health, OAuth discovery, DCR, PKCE, and the unauthenticated Bearer challenge are valid.");
+console.log("Live MCP check passed: health, OAuth discovery, DCR, PKCE, and the invalid-token Bearer challenge are valid.");

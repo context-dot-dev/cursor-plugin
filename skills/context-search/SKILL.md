@@ -1,24 +1,15 @@
 ---
 name: context-search
-description: Search the live web or company news with Context.dev and return current, cited sources. Use when the user asks to search, research, look something up, find recent company announcements or articles, compare information across sites, or answer a current question without providing a known URL.
+description: Find reliable sources, recent news, research papers, companies or professionals with Context.dev when a page URL is unknown.
 ---
 
-# Search the live web
+# Find sources
 
-Use the Context.dev `get-news-search` MCP tool for live or historical news about one company identified by name,
-domain, ticker, or ISIN. Use `web-search` for broader source discovery or current information when the user does not
-already have the exact page URL.
+Call `search` with a focused query. Include important entities and constraints. For an official source, try `{"query":"host parameter limits","site":"sqlite.org","limit":3}`.
 
-## Workflow
+- Omit `index` for web results. Sign in for `news`, `scholar`, `people` or `companies`. Use a string like `"index":"news"`.
+- Use `since` and `until` only for web, news or papers. Try `"since":"7d"` for the past week. Use `site` for web or news.
+- For non-web indexes reuse the query and index with `next_cursor` as `cursor` if more results are needed.
+- In the extended profile, use `variants` for up to two alternate wordings of one web query. Each distinct query counts as a request. For sourced research across unknown pages, `answer` accepts a `task` and optional example `shape`. Use the default fast mode unless the user requests Ultra and accepts the cost.
 
-1. Choose `get-news-search` when the request is specifically about one company's coverage; otherwise use `web-search`.
-2. Preserve named entities, dates, and constraints in the query or company identifier.
-3. Set filters, freshness, or country only when the request calls for them.
-4. Enable `highlightsOptions` when the answer needs relevant source passages, or `markdownOptions` when it needs complete page content.
-5. Use the smallest result count that can answer the question.
-6. Prefer authoritative or primary sources when the user asks for official information.
-7. Summarize the relevant findings and cite the returned source URLs.
-
-If the user provides a known URL, use `web-scrape` with `formats: { markdown: true }` instead. If a search result must be read in full, scrape only the selected result rather than every result.
-
-Avoid repeating an identical search unless the first call failed or the query materially changed.
+Stop when the evidence is sufficient. Use `scrape` with `focus` for missing details from known URLs. Cite the original pages, distinguish publication dates from event dates and flag disagreements.

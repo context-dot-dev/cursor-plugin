@@ -1,12 +1,10 @@
 ---
 name: search-web
-description: Search the live web with Context.dev and answer from current sources with URLs.
+description: Search current sources with Context.dev and cite the original pages.
 ---
 
-# Search the live web
+# Search the web
 
-1. Turn the user's request into a focused search query. Preserve explicit freshness, country, inclusion, and exclusion constraints.
-2. Confirm the `context` MCP server is enabled and authenticated. If authentication is required, use the `connect-context-dev` skill.
-3. Call `web-search`. Use domain filters for official or site-specific sources, and enable `highlightsOptions` when the answer needs relevant source passages.
-4. Answer from the returned results and cite the source URLs. Clearly separate sourced facts from any inference.
-5. If the results are weak, refine the query once rather than inventing an answer.
+1. Call `search` with `query`. Use `site` for a domain and `since` for a freshness constraint. Sign in for specialized indexes.
+2. Stop when the answer is supported. Read a result with `scrape` only when more evidence is needed.
+3. Cite the source URLs and distinguish facts from inference.
