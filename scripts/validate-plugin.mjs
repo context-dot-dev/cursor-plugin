@@ -236,7 +236,7 @@ async function validateComponents() {
   }
 
   const jobs = await fs.readFile(path.join(repoRoot, "skills/context-jobs/SKILL.md"), "utf8");
-  for (const name of ["batch", "monitor", "manage_batch", "manage_monitor", "OUTCOME_UNKNOWN", "idempotency_key", "read_only=true"]) {
+  for (const name of ["batch", "monitor", "manage_batch", "manage_monitor", "logs", "webhooks", "feedback", "retry_webhook", "interact", "OUTCOME_UNKNOWN", "idempotency_key", "read_only=true"]) {
     if (!jobs.includes(name)) addError(`Missing job guidance for ${name}.`);
   }
   for (const file of ruleFiles) {

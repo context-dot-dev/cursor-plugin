@@ -7,7 +7,7 @@ Use the tools listed by the `context` server. For a known URL start with `scrape
 
 - Public web search and page reads work before sign-in. Use `site` for a domain, `limit` for a result count and `focus` for a passage from a page.
 - Sign in to search with `index` set to `news`, `scholar`, `people` or `companies`. A `schema` on `scrape` requests JSON. Screenshots use `formats: ["screenshot"]`.
-- Use `enrich` only for a supplied work email on request. Check credit balance or history with `usage`.
+- Use `enrich` on request for a supplied work email, public profile URL or name with identifying details. Check credit balance or history with `usage`.
 - The plugin uses the extended profile. After sign-in, `map` finds links, `crawl` reads linked pages, `answer` researches a question and `brand` looks up a company domain.
 
-Use `connect-context-dev` for sign-in or `MCP_UPGRADE_REQUIRED`. Never repeat a retired call. Use `context-jobs` for batches and monitors. Check status with `batch` or `monitor`. The plugin blocks changes. Only use `manage_batch` or `manage_monitor` on a user-configured write connection with explicit approval for that change. Never replay an uncertain change. Use the API development skill when writing application code.
+Use `connect-context-dev` for sign-in or `MCP_UPGRADE_REQUIRED`. Never repeat a retired call. Use `context-jobs` for batches and monitors. Check status with `batch` or `monitor`. The plugin blocks changes. Use `logs` for request diagnostics and `webhooks` for delivery history. Only use `manage_batch`, `manage_monitor`, `feedback`, `retry_webhook` or `interact` on a user-configured write connection with explicit approval for that change. Never replay an uncertain change. Use the API development skill when writing application code.

@@ -42,12 +42,12 @@ The plugin includes nine skills and two rules. The connection skill covers setup
 | Connection | Tools |
 | --- | --- |
 | Before sign-in | `search` and `scrape` for basic public web results and page reads |
-| Signed in with the bundled extended profile | `search`, `scrape`, `enrich`, `usage`, `map`, `crawl`, `answer`, `brand`, `batch` and `monitor` |
-| Optional manual connection with write access | `manage_batch` and `manage_monitor` for approved changes |
+| Signed in with the bundled extended profile | `search`, `scrape`, `enrich`, `usage`, `map`, `crawl`, `answer`, `brand`, `batch`, `monitor`, `logs` and `webhooks` |
+| Optional manual connection with write access | `manage_batch`, `manage_monitor`, `feedback`, `retry_webhook` and `interact` for approved actions |
 
 Start with `scrape` for a known URL or `search` to discover sources. Signed-in searches support the web, news, papers, people and companies. Use the [jobs skill](skills/context-jobs/SKILL.md) for asynchronous work and recurring checks. Review the target, schedule and cost before changing a job.
 
-The plugin keeps job changes disabled, even if the account already has write access. To enable changes deliberately, disable the bundled connection and manually configure one `context` server at `https://mcp.context.dev/mcp?profile=full&auth=required`. Sign in with `api.read` and `api.write`, keep approvals on for each management call and refresh the tools. Use the bundled connection for unattended work.
+The plugin keeps writes disabled, even if the account already has write access. To enable changes deliberately, disable the bundled connection and manually configure one `context` server at `https://mcp.context.dev/mcp?profile=full&auth=required`. Sign in with `api.read` and `api.write`, keep approvals on for each write and refresh the tools. Use the bundled connection for unattended work.
 
 ## Building with the Context.dev API
 
