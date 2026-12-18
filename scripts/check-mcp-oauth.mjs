@@ -50,7 +50,7 @@ requireValue(authorizationServer.registration_endpoint === `${origin}/register`,
 requireValue(authorizationServer.code_challenge_methods_supported?.includes("S256"), "OAuth server does not advertise PKCE S256");
 
 // Keyless clients can initialize. A malformed OAuth token must challenge on both server versions.
-const initializeResponse = await fetchWithRetry(`${mcpUrl}?profile=full`, {
+const initializeResponse = await fetchWithRetry(`${mcpUrl}?profile=full&read_only=true`, {
   method: "POST",
   headers: {
     authorization: "Bearer invalid.oauth.fixture",
@@ -72,5 +72,16 @@ requireValue(initializeResponse.status === 401, `MCP initialize with invalid OAu
 const challenge = initializeResponse.headers.get("www-authenticate") ?? "";
 requireValue(challenge.startsWith("Bearer "), "MCP 401 response is missing a Bearer challenge");
 requireValue(challenge.includes(`resource_metadata="${protectedResourceUrl}"`), "MCP Bearer challenge does not point Cursor to OAuth metadata");
+
+// Production may still run v1 while this change is under review. That version
+// ignores read_only. Require the v2 application manifest for a release check.
+const manifest = await fetchWithRetry(`${origin}/context-mcp.json`);
+if (manifest.status === 404 && !process.argv.includes("--require-v2")) {
+  requireValue((await getJson(`${origin}/.well-known/mcp.json`)).version === "1.0.0", "Missing the v2 application manifest");
+  console.warn("Production still serves v1. Hold this plugin release until the --require-v2 check passes.");
+} else {
+  requireValue(manifest.ok && (await manifest.json()).version?.startsWith("2."), "Expected the Context MCP v2 application manifest");
+  requireValue(challenge.includes('scope="api.read"') && !challenge.includes("api.write"), "Expected a read-only OAuth challenge");
+}
 
 console.log("Live MCP check passed: health, OAuth discovery, DCR, PKCE, and the invalid-token Bearer challenge are valid.");

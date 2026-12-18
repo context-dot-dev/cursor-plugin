@@ -6,7 +6,7 @@ import process from "node:process";
 
 const repoRoot = process.cwd();
 const expectedPluginName = "context-dev";
-const expectedMcpUrl = "https://mcp.context.dev/mcp?profile=full";
+const expectedMcpUrl = "https://mcp.context.dev/mcp?profile=full&read_only=true";
 const errors = [];
 const componentNames = new Map();
 const pluginNamePattern = /^[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$/;
@@ -236,7 +236,7 @@ async function validateComponents() {
   }
 
   const jobs = await fs.readFile(path.join(repoRoot, "skills/context-jobs/SKILL.md"), "utf8");
-  for (const name of ["batch", "monitor", "manage_batch", "manage_monitor", "OUTCOME_UNKNOWN", "idempotency_key"]) {
+  for (const name of ["batch", "monitor", "manage_batch", "manage_monitor", "OUTCOME_UNKNOWN", "idempotency_key", "read_only=true"]) {
     if (!jobs.includes(name)) addError(`Missing job guidance for ${name}.`);
   }
   for (const file of ruleFiles) {

@@ -10,7 +10,7 @@ description: Install, sign in to or troubleshoot Context.dev MCP in Cursor. Use 
 3. To use account features, select **Connect** or **Authenticate**, complete the browser flow and refresh the tools.
 4. Ask Cursor to check your remaining credits with `usage`. This verifies account access and costs no credits.
 
-The plugin uses `https://mcp.context.dev/mcp?profile=full`. Expect two tools before sign-in, ten with read access and twelve with read and write access. Request `api.write` only when authorized to change jobs. For manual configuration that needs immediate OAuth, use `https://mcp.context.dev/mcp?profile=full&auth=required`. Keep only one connection.
+The plugin uses `https://mcp.context.dev/mcp?profile=full&read_only=true`. Expect two tools before sign-in and ten after. This connection cannot change jobs. Leave it in place unless the user chooses to switch to a manual connection with write access. Do not edit permissions or remove `read_only=true` on the user's behalf.
 
 ## Troubleshooting
 
@@ -19,6 +19,7 @@ The plugin uses `https://mcp.context.dev/mcp?profile=full`. Expect two tools bef
 | No tools | Enable the server, reload the Cursor window and start a new chat. |
 | `MCP_UPGRADE_REQUIRED` | Stop the old call. Update the plugin, reconnect, refresh tools and start a fresh chat. Update any [saved filters](https://docs.context.dev/install-mcp#upgrade-an-existing-connection). |
 | Only four tools after sign-in | Check for an old manual server without `?profile=full`. Use the plugin's connection. |
+| Changes unavailable | The plugin is read-only. If the user wants job management, point them to the [manual setup](https://docs.context.dev/install-mcp#batches-and-monitors). |
 | 401 | Reconnect and sign in again. |
 | Insufficient credits | Call `usage` to check the balance and next refill. Wait for sufficient credits before retrying. |
 | Rate limited | Respect the retry delay and let in-flight calls finish. |

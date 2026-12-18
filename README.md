@@ -8,7 +8,7 @@ Use the [Context.dev](https://context.dev) plugin to find sources, read pages, e
 2. Open **Customize → MCPs** and enable `context`. Start a new Agent chat. You can search and read public pages before signing in.
 3. For account features, choose **Connect** or **Authenticate**, complete OAuth and refresh the tools. Verify the connection with a free `usage` call.
 
-The plugin connects to `https://mcp.context.dev/mcp?profile=full` over Streamable HTTP. Keep credentials out of the plugin configuration. If you see `MCP_UPGRADE_REQUIRED`, update the plugin, reconnect, refresh tools and start a new chat. Check [saved tool filters](https://docs.context.dev/install-mcp#upgrade-an-existing-connection) and avoid duplicate manual connections.
+The plugin connects to `https://mcp.context.dev/mcp?profile=full&read_only=true` over Streamable HTTP. Keep credentials out of the plugin configuration. If you see `MCP_UPGRADE_REQUIRED`, update the plugin, reconnect, refresh tools and start a new chat. Check [saved tool filters](https://docs.context.dev/install-mcp#upgrade-an-existing-connection) and avoid duplicate manual connections.
 
 ## Try it
 
@@ -43,9 +43,11 @@ The plugin includes nine skills and two rules. The connection skill covers setup
 | --- | --- |
 | Before sign-in | `search` and `scrape` for basic public web results and page reads |
 | Signed in with the bundled extended profile | `search`, `scrape`, `enrich`, `usage`, `map`, `crawl`, `answer`, `brand`, `batch` and `monitor` |
-| With write access | `manage_batch` and `manage_monitor` for approved changes |
+| Optional manual connection with write access | `manage_batch` and `manage_monitor` for approved changes |
 
 Start with `scrape` for a known URL or `search` to discover sources. Signed-in searches support the web, news, papers, people and companies. Use the [jobs skill](skills/context-jobs/SKILL.md) for asynchronous work and recurring checks. Review the target, schedule and cost before changing a job.
+
+The plugin keeps job changes disabled, even if the account already has write access. To enable changes deliberately, disable the bundled connection and manually configure one `context` server at `https://mcp.context.dev/mcp?profile=full&auth=required`. Sign in with `api.read` and `api.write`, keep approvals on for each management call and refresh the tools. Use the bundled connection for unattended work.
 
 ## Building with the Context.dev API
 
@@ -62,6 +64,8 @@ node scripts/validate-plugin.mjs
 node scripts/sync-skill.mjs --check
 node scripts/check-mcp-oauth.mjs
 ```
+
+Release only after `node scripts/check-mcp-oauth.mjs --require-v2` passes against production. The previous server ignores the read-only setting.
 
 Load the plugin from this checkout using Cursor's documented local-plugin directory:
 
