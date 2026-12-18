@@ -33,7 +33,8 @@ function requireValue(condition, message) {
 }
 
 const health = await getJson(`${origin}/health`);
-requireValue(health.status === "healthy", "MCP health response is not healthy");
+// The gateway reports healthy. The application reports ok when served directly.
+requireValue(["healthy", "ok"].includes(health.status), "MCP health response is not healthy");
 
 const protectedResourceUrl = `${origin}/.well-known/oauth-protected-resource/mcp`;
 const protectedResource = await getJson(protectedResourceUrl);
