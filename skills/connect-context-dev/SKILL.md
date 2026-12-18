@@ -10,7 +10,7 @@ description: Install, sign in to or troubleshoot Context.dev MCP in Cursor. Use 
 3. To use account features, select **Connect** or **Authenticate**, complete the browser flow and refresh the tools.
 4. Ask Cursor to check your remaining credits with `usage`. This verifies account access and costs no credits.
 
-The plugin uses `https://mcp.context.dev/mcp?profile=full`. Expect two tools before sign-in and eight afterward. For manual configuration that needs immediate OAuth, use `https://mcp.context.dev/mcp?profile=full&auth=required`. Keep only one connection.
+The plugin uses `https://mcp.context.dev/mcp?profile=full`. Expect two tools before sign-in, ten with read access and twelve with read and write access. Request `api.write` only when authorized to change jobs. For manual configuration that needs immediate OAuth, use `https://mcp.context.dev/mcp?profile=full&auth=required`. Keep only one connection.
 
 ## Troubleshooting
 

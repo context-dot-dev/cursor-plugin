@@ -35,16 +35,17 @@ Use Context.dev to retrieve the brand profile for linear.app, including its logo
 | `/extract-web-data` | Extract schema-shaped JSON after sign-in |
 | `/brand-colors` | Find a company's colors by domain after sign-in |
 
-The plugin includes eight skills and two rules. The connection skill covers setup, five research skills guide tool selection, and the developer skills cover the API and Logo Link.
+The plugin includes nine skills and two rules. The connection skill covers setup, five research skills guide tool selection, the jobs skill covers batches and monitors, and the developer skills cover the API and Logo Link.
 
 ## MCP tools
 
 | Connection | Tools |
 | --- | --- |
 | Before sign-in | `search` and `scrape` for basic public web results and page reads |
-| Signed in with the bundled extended profile | `search`, `scrape`, `enrich`, `usage`, `map`, `crawl`, `answer` and `brand` |
+| Signed in with the bundled extended profile | `search`, `scrape`, `enrich`, `usage`, `map`, `crawl`, `answer`, `brand`, `batch` and `monitor` |
+| With write access | `manage_batch` and `manage_monitor` for approved changes |
 
-Start with `scrape` for a known URL or `search` to discover sources. Signed-in searches support the web, news, papers, people and companies. All tools are read-only. Use the API or dashboard for recurring monitors and batch jobs.
+Start with `scrape` for a known URL or `search` to discover sources. Signed-in searches support the web, news, papers, people and companies. Use the [jobs skill](skills/context-jobs/SKILL.md) for asynchronous work and recurring checks. Review the target, schedule and cost before changing a job.
 
 ## Building with the Context.dev API
 
@@ -69,7 +70,7 @@ mkdir -p ~/.cursor/plugins/local
 rsync -a --delete --exclude '.git/' ./ ~/.cursor/plugins/local/context-dev/
 ```
 
-Then run **Developer: Reload Window** in Cursor and verify that the `context` MCP server, four commands, eight skills, and two rules appear. A copied directory is used because current Cursor builds reject local-plugin symlinks whose targets are outside `~/.cursor/plugins/local`.
+Then run **Developer: Reload Window** in Cursor and verify that the `context` MCP server, four commands, nine skills, and two rules appear. A copied directory is used because current Cursor builds reject local-plugin symlinks whose targets are outside `~/.cursor/plugins/local`.
 
 ## Links
 

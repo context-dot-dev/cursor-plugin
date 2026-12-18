@@ -228,13 +228,17 @@ async function validateComponents() {
   if (ruleFiles.length !== 2) {
     addError(`expected 2 rules but found ${ruleFiles.length}.`);
   }
-  if (skillFiles.length !== 8) {
-    addError(`expected 8 skills but found ${skillFiles.length}.`);
+  if (skillFiles.length !== 9) {
+    addError(`expected 9 skills but found ${skillFiles.length}.`);
   }
   if (commandFiles.length !== 4) {
     addError(`expected 4 commands but found ${commandFiles.length}.`);
   }
 
+  const jobs = await fs.readFile(path.join(repoRoot, "skills/context-jobs/SKILL.md"), "utf8");
+  for (const name of ["batch", "monitor", "manage_batch", "manage_monitor", "OUTCOME_UNKNOWN", "idempotency_key"]) {
+    if (!jobs.includes(name)) addError(`Missing job guidance for ${name}.`);
+  }
   for (const file of ruleFiles) {
     await validateFrontmatterFile(file, "rule");
   }
