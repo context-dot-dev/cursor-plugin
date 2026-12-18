@@ -18,7 +18,7 @@ The plugin uses `https://mcp.context.dev/mcp?profile=full&read_only=true`. Expec
 | --- | --- |
 | No tools | Enable the server, reload the Cursor window and start a new chat. |
 | `MCP_UPGRADE_REQUIRED` | Stop the old call. Update the plugin, reconnect, refresh tools and start a fresh chat. Update any [saved filters](https://docs.context.dev/install-mcp#upgrade-an-existing-connection). |
-| Only six tools after sign-in | Check for an old manual server without `?profile=full`. Use the plugin's connection. |
+| Only six or seven tools after sign-in | Check for an old manual server without `?profile=full`. Use the plugin's connection. |
 | Changes unavailable | The plugin is read-only. If the user wants job management, point them to the [manual setup](https://docs.context.dev/install-mcp#batches-and-monitors). |
 | 401 | Reconnect and sign in again. |
 | Insufficient credits | Call `usage` to check the balance and next refill. Wait for sufficient credits before retrying. |

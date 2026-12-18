@@ -17,7 +17,7 @@ function adaptForCursor(body) {
     .replace(/^compatibility:.*\n/m, "")
     // The bundled plugin selects a different profile from the generic documentation.
     .replace(/^\| Using the MCP server .*$/m, "| Using Context.dev in Cursor | Use the bundled `connect-context-dev` skill for MCP setup and the focused skills for live research. |")
-    .replace(/ (?:In an MCP session, use the `submit-feedback` tool instead\.|Context\.dev MCP has no feedback tool\..*|In a write-enabled full MCP session, use `feedback` .*)$/m, "");
+    .replace(/ (?:In an MCP session, use the `submit-feedback` tool instead\.|Context\.dev MCP has no feedback tool\..*|In a write-enabled full MCP session, use `feedback` .*|In a signed-in MCP session, use `feedback` .*)$/m, "");
 }
 
 async function fetchSkill() {
