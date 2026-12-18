@@ -1,12 +1,10 @@
 ---
 name: brand-colors
-description: Look up a domain's brand colors via Context.dev MCP and return hex values from live data.
+description: Retrieve brand colors and hex values from a company domain with Context.dev.
 ---
 
-# Brand colors for a domain
+# Brand colors
 
-1. Obtain the **domain** from the user (bare domain only, e.g. `stripe.com` — no `https://`).
-2. Confirm the `context` MCP server is enabled and authenticated. If authentication is required, use the `connect-context-dev` skill.
-3. Call `get-brand` with the domain. This returns the visual brand card and structured brand data.
-4. Return the color list with **hex** values from the tool response. Treat generated color names as hints rather than official brand names.
-5. Do not guess colors from training data. If the brand cannot be resolved, say so clearly.
+1. Take the bare domain from the request. Clarify the company if ambiguous.
+2. Call `brand` with the domain, for example `{"domain":"linear.app"}`. If unavailable, use `connect-context-dev` to sign in and refresh the extended profile.
+3. Show the returned hex values and source domain. Mark detected colors as estimates. Leave missing colors unknown.

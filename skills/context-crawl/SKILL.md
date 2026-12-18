@@ -1,21 +1,13 @@
 ---
 name: context-crawl
-description: Discover or read multiple pages from a website with Context.dev. Use when the user asks to map a site, find URLs in a sitemap, crawl documentation or a site section, gather several linked pages, or locate the most relevant pages within one domain.
+description: Discover URLs or read several linked pages of one site using the signed-in Context.dev extended profile.
 ---
 
-# Map and crawl websites
+# Research one site
 
-Choose between URL discovery and content collection:
+1. If the relevant URLs are already known, use `scrape` on those pages. Group up to five in `urls`.
+2. To discover URLs, call `map` with a bare domain and a small limit, for example `{"domain":"example.org","limit":10}`. Optional `query` ranking costs extra.
+3. To read linked pages, call `crawl` with a starting URL and an explicit page budget, for example `{"url":"https://example.org/","limit":5,"depth":2}`. Credits scale with pages. A crawl accepts up to 500 pages. Use a small limit to fit the response budget.
+4. Cite the returned page URLs. Read a shortened page with `scrape` only if it lacks a needed detail. Report partial coverage and page failures.
 
-- Use `web-map` to discover and filter URLs without reading every page.
-- Use `web-crawl` to retrieve content from a bounded set of linked pages.
-
-## Workflow
-
-1. Confirm the target domain or starting URL and the section the user cares about.
-2. Use map search when the user wants particular pages rather than the whole site.
-3. Apply path, subdomain, and link limits that match the request.
-4. Keep synchronous crawls focused; do not expand scope beyond the requested site or section.
-5. Return page URLs alongside the relevant content so results remain traceable.
-
-Use `web-scrape` with `formats: { markdown: true }` for one known page. For a large crawl or thousands of URLs, use `submit-batch` instead of forcing the work through a synchronous crawl.
+If `map` or `crawl` is missing, sign in and refresh the plugin's tools. For large asynchronous collections or recurring checks, use `context-jobs` to inspect an existing batch or monitor.

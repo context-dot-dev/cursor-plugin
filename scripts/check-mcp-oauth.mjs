@@ -33,7 +33,8 @@ function requireValue(condition, message) {
 }
 
 const health = await getJson(`${origin}/health`);
-requireValue(health.status === "healthy", "MCP health response is not healthy");
+// The gateway reports healthy. The application reports ok when served directly.
+requireValue(["healthy", "ok"].includes(health.status), "MCP health response is not healthy");
 
 const protectedResourceUrl = `${origin}/.well-known/oauth-protected-resource/mcp`;
 const protectedResource = await getJson(protectedResourceUrl);
@@ -48,9 +49,11 @@ requireValue(authorizationServer.token_endpoint === `${origin}/token`, "OAuth to
 requireValue(authorizationServer.registration_endpoint === `${origin}/register`, "OAuth dynamic client registration endpoint is missing");
 requireValue(authorizationServer.code_challenge_methods_supported?.includes("S256"), "OAuth server does not advertise PKCE S256");
 
-const initializeResponse = await fetchWithRetry(mcpUrl, {
+// Keyless clients can initialize. A malformed OAuth token must challenge on both server versions.
+const initializeResponse = await fetchWithRetry(`${mcpUrl}?profile=full&read_only=true`, {
   method: "POST",
   headers: {
+    authorization: "Bearer invalid.oauth.fixture",
     accept: "application/json, text/event-stream",
     "content-type": "application/json",
   },
@@ -65,9 +68,20 @@ const initializeResponse = await fetchWithRetry(mcpUrl, {
     },
   }),
 });
-requireValue(initializeResponse.status === 401, `Unauthenticated MCP initialize returned ${initializeResponse.status}, expected 401`);
+requireValue(initializeResponse.status === 401, `MCP initialize with invalid OAuth credentials returned ${initializeResponse.status}, expected 401`);
 const challenge = initializeResponse.headers.get("www-authenticate") ?? "";
 requireValue(challenge.startsWith("Bearer "), "MCP 401 response is missing a Bearer challenge");
 requireValue(challenge.includes(`resource_metadata="${protectedResourceUrl}"`), "MCP Bearer challenge does not point Cursor to OAuth metadata");
 
-console.log("Live MCP check passed: health, OAuth discovery, DCR, PKCE, and the unauthenticated Bearer challenge are valid.");
+// Production may still run v1 while this change is under review. That version
+// ignores read_only. Require the v2 application manifest for a release check.
+const manifest = await fetchWithRetry(`${origin}/context-mcp.json`);
+if (manifest.status === 404 && !process.argv.includes("--require-v2")) {
+  requireValue((await getJson(`${origin}/.well-known/mcp.json`)).version === "1.0.0", "Missing the v2 application manifest");
+  console.warn("Production still serves v1. Hold this plugin release until the --require-v2 check passes.");
+} else {
+  requireValue(manifest.ok && (await manifest.json()).version?.startsWith("2."), "Expected the Context MCP v2 application manifest");
+  requireValue(challenge.includes('scope="api.read"') && !challenge.includes("api.write"), "Expected a read-only OAuth challenge");
+}
+
+console.log("Live MCP check passed: health, OAuth discovery, DCR, PKCE, and the invalid-token Bearer challenge are valid.");

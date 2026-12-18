@@ -6,7 +6,7 @@ import process from "node:process";
 
 const repoRoot = process.cwd();
 const expectedPluginName = "context-dev";
-const expectedMcpUrl = "https://mcp.context.dev/mcp";
+const expectedMcpUrl = "https://mcp.context.dev/mcp?profile=full&read_only=true";
 const errors = [];
 const componentNames = new Map();
 const pluginNamePattern = /^[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$/;
@@ -18,6 +18,8 @@ const staleInstructionPatterns = [
   ["retired code-mode search tool", /\bsearch_docs\b/],
   ["retired code-mode SDK execution", /client\.(?:brand\.retrieveSimplified|web\.webScrapeMd)/],
   ["retired MCP API-key header", /x-context-dev-api-key/i],
+  ["v1 tool in agent instructions", /`(?:web-(?:scrape|search|crawl|map|answers|styleguide)|get-(?:brand|news-search|usage(?:-history)?)|(?:brand|people|company|scholar)-search|people-enrich|brand-retrieve-unified|parse-document|submit-(?:batch|feedback)|(?:create|update|delete)-monitor)`/],
+  ["v1 arguments in agent instructions", /\b(?:numResults|jsonParams|sharedParams|highlightsOptions|responseMode)\b/],
   ["retired MCP tool name", /\b(?:web-scrape-html|web-scrape-markdown|web-scrape-images|web-scrape-sitemap|web-screenshot|web-extract|web-fonts|web-naics|web-sic)\b/],
 ];
 
@@ -226,13 +228,17 @@ async function validateComponents() {
   if (ruleFiles.length !== 2) {
     addError(`expected 2 rules but found ${ruleFiles.length}.`);
   }
-  if (skillFiles.length !== 11) {
-    addError(`expected 11 skills but found ${skillFiles.length}.`);
+  if (skillFiles.length !== 9) {
+    addError(`expected 9 skills but found ${skillFiles.length}.`);
   }
   if (commandFiles.length !== 4) {
     addError(`expected 4 commands but found ${commandFiles.length}.`);
   }
 
+  const jobs = await fs.readFile(path.join(repoRoot, "skills/context-jobs/SKILL.md"), "utf8");
+  for (const name of ["batch", "monitor", "manage_batch", "manage_monitor", "logs", "webhooks", "feedback", "retry_webhook", "interact", "OUTCOME_UNKNOWN", "idempotency_key", "read_only=true"]) {
+    if (!jobs.includes(name)) addError(`Missing job guidance for ${name}.`);
+  }
   for (const file of ruleFiles) {
     await validateFrontmatterFile(file, "rule");
   }
@@ -265,10 +271,10 @@ async function validateInstructionsAreCurrent() {
   }
 
   const commandToolRequirements = new Map([
-    ["commands/brand-colors.md", "get-brand"],
-    ["commands/scrape-url.md", "web-scrape"],
-    ["commands/search-web.md", "web-search"],
-    ["commands/extract-web-data.md", "web-scrape"],
+    ["commands/brand-colors.md", "brand"],
+    ["commands/scrape-url.md", "scrape"],
+    ["commands/search-web.md", "search"],
+    ["commands/extract-web-data.md", "scrape"],
   ]);
   for (const [relativeFile, toolName] of commandToolRequirements) {
     const content = await fs.readFile(path.join(repoRoot, relativeFile), "utf8");
@@ -278,20 +284,18 @@ async function validateInstructionsAreCurrent() {
   }
 
   const skillToolRequirements = new Map([
-    ["skills/context-search/SKILL.md", ["web-search", "get-news-search", "web-scrape"]],
-    ["skills/context-scrape/SKILL.md", ["web-scrape"]],
-    ["skills/context-crawl/SKILL.md", ["web-map", "web-crawl", "web-scrape"]],
-    ["skills/context-extract/SKILL.md", ["web-scrape", "web-map"]],
-    ["skills/context-parse/SKILL.md", ["parse-document"]],
-    ["skills/context-brand/SKILL.md", ["get-brand", "brand-retrieve-unified", "brand-search", "web-styleguide", "people-enrich"]],
-    ["skills/context-monitor/SKILL.md", ["create-monitor", "update-monitor", "delete-monitor", "run-monitor-now"]],
-    ["skills/context-batches/SKILL.md", ["submit-batch", "get-batch", "get-batch-results", "cancel-batch", "delete-batch"]],
+    ["skills/connect-context-dev/SKILL.md", ["usage", "MCP_UPGRADE_REQUIRED"]],
+    ["skills/context-search/SKILL.md", ["search", "scrape", "answer"]],
+    ["skills/context-scrape/SKILL.md", ["scrape"]],
+    ["skills/context-crawl/SKILL.md", ["map", "crawl", "scrape"]],
+    ["skills/context-extract/SKILL.md", ["scrape", "schema"]],
+    ["skills/context-brand/SKILL.md", ["brand", "search", "enrich"]],
   ]);
   for (const [relativeFile, toolNames] of skillToolRequirements) {
     const content = await fs.readFile(path.join(repoRoot, relativeFile), "utf8");
     for (const toolName of toolNames) {
       if (!content.includes(`\`${toolName}\``)) {
-        addError(`${relativeFile} must reference the direct MCP tool ${toolName}.`);
+        addError(`${relativeFile} must reference ${toolName}.`);
       }
     }
   }

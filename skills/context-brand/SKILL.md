@@ -1,26 +1,12 @@
 ---
 name: context-brand
-description: Retrieve company brand intelligence and design data with Context.dev. Use when the user asks for a company's logo, colors, fonts, style guide, social profiles, description, industry, address, stock information, brand kit, or lookup by domain, name, email, ticker, ISIN, transaction descriptor, or direct URL.
+description: Retrieve a company's brand colors, logo and available profile from its domain. Find companies by description or look up a supplied work email on request.
 ---
 
-# Retrieve brand intelligence
+# Retrieve a company's brand
 
-Choose the Context.dev MCP tool by output and identifier:
+For a known domain, call `brand` with a bare domain, for example `{"domain":"linear.app"}`. This requires sign-in and the extended profile bundled with the plugin.
 
-| Need | Tool |
-| --- | --- |
-| Visual brand profile for a domain | `get-brand` |
-| Raw structured brand data or a non-domain lookup | `brand-retrieve-unified` |
-| Lightweight company-name or domain search | `brand-search` |
-| Website design system and component styling | `web-styleguide` |
-| Person enrichment from identity clues | `people-enrich` |
+If the domain is missing, pass one known name, ticker, email, page URL or merchant transaction to `brand`. For ambiguous matches, use `search` with `index` set to `companies` and verify the company. For an explicit professional lookup, `enrich` accepts a work email, profile URLs or a name plus employer, location or education. Never guess addresses.
 
-## Workflow
-
-1. Prefer a bare domain such as `stripe.com` when available.
-2. Use `get-brand` when a visual card is useful; use `brand-retrieve-unified` when the result feeds code or a structured workflow.
-3. Set `maxSpeed` as a boolean only when the user prioritizes speed over slower enrichment steps.
-4. Select logo variants by type and light/dark mode rather than assuming the first logo is correct.
-5. Preserve nullable fields and provide sensible presentation fallbacks without inventing data.
-
-For dynamic frontend logo URLs, use the separate `logolink` skill. Do not expose a private Context API key in browser code.
+Return only the requested fields. Preserve original color values and asset URLs. Flag missing fields and distinguish detected styling from official guidelines. For rendering many logos in an application, consult the `logolink` skill.

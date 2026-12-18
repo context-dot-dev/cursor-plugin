@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "context": {
-      "url": "https://mcp.context.dev/mcp"
+      "url": "https://mcp.context.dev/mcp?profile=full&read_only=true"
     }
   }
 }
