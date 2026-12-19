@@ -1,4 +1,4 @@
-# Context.dev for Cursor
+# [![Context.dev Cursor Plugin](docs/assets/context-dev-cursor.png)](https://www.context.dev/)
 
 Use the [Context.dev](https://context.dev) plugin to find sources, read pages, extract structured data and look up company brands in Cursor.
 
